@@ -161,7 +161,9 @@ h3 { font-size: 21px; line-height: 1.2; letter-spacing: -0.01em; font-weight: 50
 .dash-total b { display: block; font: 500 44px/1 var(--font-display); letter-spacing: -0.03em; }
 .dash-total span { font-size: 12px; color: var(--p-muted); }
 .dash-links { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.dash-link { border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: 12px; padding: 12px 14px; }
+.dash-link { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; padding: 14px 14px 12px; }
+/* The link's colour as a strip along the top, clipped by the rounded corners (like the real dashboard). */
+.dash-link::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--c); }
 .dash-link p { margin: 0; font-size: 13px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .dash-link small { font-weight: 500; font-size: 11px; color: var(--p-muted); }
 .dash-link b { display: block; font: 500 26px/1.1 var(--font-display); margin-top: 8px; letter-spacing: -0.02em; }
@@ -203,6 +205,13 @@ h3 { font-size: 21px; line-height: 1.2; letter-spacing: -0.01em; font-weight: 50
 
 /* ---- How it works (dark, iris-opens) ---- */
 .how .wrap { display: flex; flex-direction: column; }
+
+/* Tutorial: the video fills what is left of the screen under its heading, 16:9, never cropped. */
+.tutorial .wrap { display: flex; flex-direction: column; }
+.player { flex: 1; min-height: 0; margin-top: 32px; display: grid; place-items: center; }
+.player video { max-width: 100%; max-height: 100%; aspect-ratio: 16 / 9; width: 100%; height: auto; display: block;
+  background: #000; border-radius: var(--r-lg); object-fit: contain; }
+@media (min-width: 1024px) { .player video { width: auto; height: 100%; } }
 .flow { flex: 1; min-height: 260px; position: relative; margin-top: 32px; display: grid; place-items: center;
   background: #262628; border-radius: var(--r-lg); padding: 32px; }
 .flow svg { width: 100%; height: 100%; max-height: 420px; }
@@ -399,6 +408,7 @@ html:not(.on-client) .only-local, .on-client .only-web { display: none !importan
       <li><a href="#how">How it works</a></li>
       <li><a href="#protocol">Protocol</a></li>
       <li><a href="#setup">Setup</a></li>
+      <li><a href="#tutorial">Tutorial</a></li>
       <li><a href="#results">Results</a></li>
     </ul>
     <div class="nav__end">
@@ -660,6 +670,23 @@ html:not(.on-client) .only-local, .on-client .only-web { display: none !importan
         </ol>
         <button class="pause" type="button" aria-label="Pause the animation"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9M9 1.5v9" stroke="currentColor" stroke-width="2"/></svg></button>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8b. The video tutorial. The video lives on the public site (GitHub Pages), next to the page,
+     so the copy of this page served by the client loads it from there too (it needs the Internet).
+     preload="none": nothing is downloaded until the visitor presses play. -->
+<section class="tutorial ground-inverse" id="tutorial">
+  <div class="wrap">
+    <h2>MultiLink VPN tutorial in 3 minutes</h2>
+    <p class="lead">A screen recording of MultiLink VPN at work on the Windows PC.</p>
+    <div class="player">
+      <video controls preload="none" playsinline
+        poster="https://kuftatv.github.io/multilink-vpn-site/tutorial.jpg"
+        aria-label="MultiLink VPN tutorial, 3 minutes">
+        <source src="https://kuftatv.github.io/multilink-vpn-site/tutorial.mp4" type="video/mp4">
+      </video>
     </div>
   </div>
 </section>
