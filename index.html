@@ -117,6 +117,19 @@ header.nav { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--nav-h)
 .btn svg { width: 12px; height: 12px; transition: transform .25s var(--ease); }
 .btn:hover svg { transform: translateX(3px); }
 
+/* GitHub download choices. */
+.download-menu { position: relative; }
+.download-menu > summary { list-style: none; }
+.download-menu > summary::-webkit-details-marker { display: none; }
+.download-menu .download-caret { width: 10px; height: 10px; transition: transform .25s var(--ease); }
+.download-menu[open] .download-caret { transform: rotate(180deg); }
+.download-options { position: absolute; top: calc(100% + 8px); right: 0; z-index: 60;
+  min-width: 220px; padding: 6px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--p-bg); box-shadow: 0 16px 40px rgba(29, 29, 31, .16); }
+.download-options a { display: flex; align-items: center; min-height: 42px; padding: 8px 12px;
+  border-radius: 8px; font-size: 14px; text-decoration: none; }
+.download-options a:hover { background: var(--p-surface); }
+
 /* ---- Sections: one screen each ---- */
 main > section, footer.closing { position: relative; height: calc(var(--h, 1) * 100svh);
   padding: var(--padt) 0 var(--padb); overflow: clip; }
@@ -385,6 +398,7 @@ table.tests td.ok { color: #1e7b4f; font-weight: 500; white-space: nowrap; }
   .nav__in { grid-template-columns: 1fr auto; }
   .nav__links { display: none; }
   .nav__end .btn { display: none; }
+  .nav__end .download-menu { display: none; }
   .menu-btn { display: block; }
   .nav.is-open .nav__links { display: flex; flex-direction: column; position: fixed; inset: var(--nav-h) 0 0; background: var(--p-bg);
     padding: 24px var(--gut); gap: 0; }
@@ -398,6 +412,8 @@ table.tests td.ok { color: #1e7b4f; font-weight: 500; white-space: nowrap; }
   .hero .eyebrow { margin-bottom: 10px; }
   .actions { margin-top: 20px; gap: 10px; }
   .actions .btn { flex: 1 1 100%; }
+  .actions .download-menu { flex: 1 1 100%; }
+  .download-options { position: static; width: 100%; min-width: 0; margin-top: 8px; box-shadow: none; }
   .hero__media { flex: 1; min-height: 200px; margin-top: 20px; }
   .float, .dash-links, .dash-chart p { display: none; }
   .app__body { padding: 14px; gap: 10px; }
@@ -461,7 +477,15 @@ html:not(.on-client) .only-local, .on-client .only-web { display: none !importan
       <button class="motion" id="motion" type="button" role="switch" aria-checked="true">Motion <span class="motion__track" aria-hidden="true"></span></button>
       <a class="btn btn--main js-dashboard only-local" href="/">Open the dashboard</a>
       <a class="btn btn--alt only-web nav-dash" href="http://localhost:8099/">Open the dashboard</a>
-      <a class="btn btn--main only-web" href="https://github.com/KUFTATV/multilink-vpn-site/releases/latest">Download from GitHub</a>
+      <details class="download-menu only-web">
+        <summary class="btn btn--main">Download from GitHub
+          <svg class="download-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </summary>
+        <div class="download-options">
+          <a href="https://github.com/KUFTATV/multilink-vpn-site/releases/latest">Download app</a>
+          <a href="https://github.com/KUFTATV/Multilink-vpn">View source code</a>
+        </div>
+      </details>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open the menu"><span></span><span></span></button>
     </div>
   </div>
@@ -480,9 +504,24 @@ html:not(.on-client) .only-local, .on-client .only-web { display: none !importan
       <div class="actions">
         <a class="btn btn--main js-dashboard only-local" href="/">Open the dashboard
           <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-        <a class="btn btn--main only-web" href="https://github.com/KUFTATV/multilink-vpn-site/releases/latest">Download from GitHub
-          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v7.5M2.5 5.5 6 9l3.5-3.5M1.5 11h9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-        <a class="btn btn--alt only-local" href="https://github.com/KUFTATV/multilink-vpn-site/releases/latest">Download from GitHub</a>
+        <details class="download-menu only-web">
+          <summary class="btn btn--main">Download from GitHub
+            <svg class="download-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </summary>
+          <div class="download-options">
+            <a href="https://github.com/KUFTATV/multilink-vpn-site/releases/latest">Download app</a>
+            <a href="https://github.com/KUFTATV/Multilink-vpn">View source code</a>
+          </div>
+        </details>
+        <details class="download-menu only-local">
+          <summary class="btn btn--alt">Download from GitHub
+            <svg class="download-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </summary>
+          <div class="download-options">
+            <a href="https://github.com/KUFTATV/multilink-vpn-site/releases/latest">Download app</a>
+            <a href="https://github.com/KUFTATV/Multilink-vpn">View source code</a>
+          </div>
+        </details>
         <a class="btn btn--alt only-web" href="http://localhost:8099/">Open the dashboard</a>
       </div>
     </div>
@@ -873,8 +912,15 @@ html:not(.on-client) .only-local, .on-client .only-web { display: none !importan
           <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
         <div class="actions only-web" style="margin-top:0">
           <a class="btn btn--alt" href="http://localhost:8099/">Open the dashboard</a>
-          <a class="btn btn--main" href="https://github.com/KUFTATV/multilink-vpn-site/releases/latest">Download from GitHub
-            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v7.5M2.5 5.5 6 9l3.5-3.5M1.5 11h9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <details class="download-menu">
+            <summary class="btn btn--main">Download from GitHub
+              <svg class="download-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </summary>
+            <div class="download-options">
+              <a href="https://github.com/KUFTATV/multilink-vpn-site/releases/latest">Download app</a>
+              <a href="https://github.com/KUFTATV/Multilink-vpn">View source code</a>
+            </div>
+          </details>
         </div>
       </div>
       <p class="close-word" aria-hidden="true"><svg viewBox="0 0 18 22"><rect x="2" width="3" height="12" fill="#2f6fde"/><rect x="9" width="3" height="12" fill="#e8890c"/><rect x="4" y="13" width="6" height="9" fill="#1d1d1f"/></svg>MultiLink</p>
@@ -896,7 +942,7 @@ html:not(.on-client) .only-local, .on-client .only-web { display: none !importan
       </div>
       <div>
         <h3>Get it</h3>
-        <ul><li><a href="#setup">Setup</a></li><li><a href="https://github.com/KUFTATV/multilink-vpn-site/releases/latest">Download</a></li></ul>
+        <ul><li><a href="#setup">Setup</a></li><li><a href="https://github.com/KUFTATV/multilink-vpn-site/releases/latest">Download app</a></li><li><a href="https://github.com/KUFTATV/Multilink-vpn">Source code</a></li></ul>
       </div>
     </div>
     <p class="legal"><span>MultiLink VPN, 2026</span><span class="only-local">Served by mlv-client on this PC only</span><span class="only-web">Milestones: <a href="#built">ten in three weeks</a></span></p>
@@ -916,6 +962,20 @@ const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t *
 if (location.protocol === "file:") {
   document.querySelectorAll(".js-dashboard").forEach((a) => (a.href = "http://localhost:8099/"));
 }
+
+// Close an open GitHub download menu when another menu opens or the pointer is outside it.
+document.querySelectorAll(".download-menu").forEach((menu) => {
+  menu.addEventListener("toggle", () => {
+    if (menu.open) document.querySelectorAll(".download-menu").forEach((other) => {
+      if (other !== menu) other.open = false;
+    });
+  });
+});
+document.addEventListener("click", (event) => {
+  document.querySelectorAll(".download-menu[open]").forEach((menu) => {
+    if (!menu.contains(event.target)) menu.open = false;
+  });
+});
 
 // Phone menu: a full-screen list; the button says whether it is open.
 const nav = document.getElementById("nav"), menuBtn = document.getElementById("menu-btn");
